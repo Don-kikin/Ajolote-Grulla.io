@@ -1,93 +1,206 @@
-carousel-item {
-      padding: 60px 20px;
-    }
 
-    .card-carrusel, .card-vision, .card-valores {
-      max-width: 700px; 
-      width: 100%;
-      height: 380px; 
-      background-size: 100% 100%; 
-      background-position: center;
-      background-repeat: no-repeat;
-      margin: 0 auto;
-    }
 
-  .card-carrusel {
-     background-image: url("../../../assets/about-carrusel/tarjeta-carrusel-1.png");
-    }
+/* Sección Misión, Visión y Valores */
 
-    .card-vision {
-     background-image: url("../../../assets/about-carrusel/tarjeta-carrusel-2.png");
-    }
+.seccion-mvv {
+  background-color: #f8f9fa;
+  background-image: url("/assets/images/fondo.jpg") !important;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  padding: 50px 15px 75px 15px;
+  position: relative;
+  z-index: 1;
+}
 
-    .card-valores {
-     background-image: url("../../../assets/about-carrusel/tarjeta-carrusel-3.png");
-    }
-    .card-title, .card-text {
-      max-width: 400px; 
-      margin-left: auto;
-      margin-right: auto;
-      text-align: justify;
-      font-size: 19px;
-    }
+/* Transparencia del carrusel */
 
-    #slider-codersfree .carousel-inner {
-      height: 520px; 
-    }
-
-    #slider-codersfree .carousel-item .card {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+.seccion-mvv .carousel,
+.seccion-mvv .carousel-inner,
+.seccion-mvv .carousel-item {
+  background: transparent !important;
+}
 
 /* Carrusel */
 
 #slider-codersfree .carousel-item {
-    height: 400px;
-    padding: 40px 60px;
+  padding: 20px 15px;
 }
 
-/* Tarjetas */
-#slider-codersfree .card {
-    max-width: 600px;
-    min-height: 300px;
+/* Contenedor principal de cada diapositiva */
+
+.mvv-slide-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 900px;
+  min-height: 380px;
+  margin: 0 auto;
+  padding: 0 45px;
 }
+
+/* Fotografía circular */
+
+.mvv-foto-circulo {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 8px solid #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+/* Tarjetas de Misión, Visión y Valores */
+
+.card-carrusel,
+.card-vision,
+.card-valores {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  min-height: 300px;
+  padding: 36px 40px 36px 70px;
+  margin-left: -45px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+/* Cuerpo de las tarjetas */
+
+.card-carrusel .card-body,
+.card-vision .card-body,
+.card-valores .card-body {
+  padding: 0;
+  width: 100%;
+}
+
+/* Títulos */
+
+.card-carrusel .card-title,
+.card-vision .card-title,
+.card-valores .card-title {
+  max-width: 420px;
+  margin: 0 auto 14px auto;
+  text-align: left;
+  font-size: 24px;
+  font-weight: 700;
+  color: #e94f63;
+}
+
+/* Textos */
+
+.card-carrusel .card-text,
+.card-vision .card-text,
+.card-valores .card-text {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4b5563;
+}
+
+/* Iconos del carrusel */
 
 #slider-codersfree .carousel-icon {
-    font-size: 3rem;
-    color: var(--rosa-coral);;
-    margin-bottom: 10px;
+  font-size: 3rem;
+  color: var(--rosa-coral);
+  margin-bottom: 10px;
 }
 
+/* Indicadores inferiores */
+
+#slider-codersfree .carousel-indicators {
+  bottom: -45px;
+  margin-bottom: 0;
+}
+
+#slider-codersfree .carousel-indicators [data-bs-target] {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #9ca3af;
+}
 
 /* Tablets */
+
 @media (max-width: 992px) {
 
-    #slider-codersfree .carousel-item {
-        min-height: 420px;
-        padding: 40px 50px;
-    }
+  #slider-codersfree .carousel-item {
+    padding: 20px 15px;
+  }
 
-    #slider-codersfree .card {
-        min-height: 340px;
-    }
+  .mvv-slide-box {
+    padding: 0 30px;
+  }
+
+  .mvv-foto-circulo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .card-carrusel,
+  .card-vision,
+  .card-valores {
+    min-height: 300px;
+    padding: 30px 25px 30px 60px;
+  }
 }
 
 /* Celulares */
 
 @media (max-width: 768px) {
 
-    #slider-codersfree .carousel-item {
-        min-height: 500px;
-        padding: 30px 40px;
-    }
+  #slider-codersfree .carousel-item {
+    min-height: auto;
+    height: auto;
+    padding: 20px 10px;
+  }
 
-    #slider-codersfree .card {
-        min-height: 440px;
-    }
+  .mvv-slide-box {
+    flex-direction: column;
+    min-height: auto;
+    padding: 0 10px;
+  }
 
-    #slider-codersfree .carousel-icon {
-        font-size: 2rem;
-    }
+  .mvv-foto-circulo {
+    width: 180px;
+    height: 180px;
+    border-width: 6px;
+  }
+
+  .card-carrusel,
+  .card-vision,
+  .card-valores {
+    margin-left: 0;
+    margin-top: -35px;
+    min-height: auto;
+    padding: 50px 24px 28px 24px;
+  }
+
+  .card-carrusel .card-title,
+  .card-vision .card-title,
+  .card-valores .card-title,
+  .card-carrusel .card-text,
+  .card-vision .card-text,
+  .card-valores .card-text {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  #slider-codersfree .carousel-icon {
+    font-size: 2rem;
+  }
+
+  #slider-codersfree .carousel-control-prev,
+  #slider-codersfree .carousel-control-next {
+    display: none;
+  }
 }
