@@ -34,3 +34,7 @@ build/
 # Archivos de pruebas y cobertura
 coverage/
 .nyc_output/
+.gradle/
+gradle/
+src/
+.gitattributes
