@@ -3,7 +3,7 @@
 .catalogo {
     padding-bottom: 60px;
     background:
-        url("../../../assets/images/fondo-ondas.png") center / cover fixed,
+        url("../assets/images/fondo-ondas.png") center / cover fixed,
         var(--rosa-sakura);
 }
 

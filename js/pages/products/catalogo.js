@@ -1,6 +1,11 @@
 import { productos } from "./products.js";
 import { abreDetalle } from "./productoDetalle.js";
 import { formatearPrecio } from "../../utils/formatoPrecio.js";
+// NUEVO: Funciones del carrito para agregar productos reales y mostrar notificación
+import {
+  agregarProductoPorId,
+  mostrarNotificacionCarrito,
+} from "../../utils/carritoStorage.js";
 
 const productosGuardados = JSON.parse(
   localStorage.getItem("productosAgregados") || "[]",
@@ -197,7 +202,18 @@ export function initCatalogo() {
   );
 
   contenedor.addEventListener("click", (e) => {
-    if (e.target.closest(".btn-primary")) return;
+    // MODIFICADO: Si se presiona "Agregar al carrito", guarda el producto en localStorage sin abrir el detalle
+    const botonAgregar = e.target.closest(".btn-primary");
+    if (botonAgregar) {
+      e.preventDefault();
+      e.stopPropagation();
+      const productId = Number(botonAgregar.dataset.id);
+      const agregado = agregarProductoPorId(productId, 1);
+      if (agregado) {
+        mostrarNotificacionCarrito(agregado.nombre);
+      }
+      return;
+    }
 
     const tarjeta = e.target.closest(".card");
 

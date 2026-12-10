@@ -1,5 +1,11 @@
 import { productos } from "./products.js";
 import { formatearPrecio } from "../../utils/formatoPrecio.js";
+// NUEVO: Utilidades para buscar productos (incluidos los agregados) y añadirlos al carrito
+import {
+  agregarProductoPorId,
+  buscarProductoCatalogoPorId,
+  mostrarNotificacionCarrito,
+} from "../../utils/carritoStorage.js";
 
 let dlg;
 
@@ -14,6 +20,18 @@ function obtenerDialogo() {
     <div id="detalle-contenido" class="p-3"></div>`;
 
   dlg.addEventListener("click", (e) => {
+    // NUEVO: Detecta clic en "Agregar al carrito" dentro del modal de detalle
+    const botonAgregar = e.target.closest(".btn-agregar-carrito");
+    if (botonAgregar) {
+      e.preventDefault();
+      const productId = Number(botonAgregar.dataset.id);
+      const agregado = agregarProductoPorId(productId, 1);
+      if (agregado) {
+        mostrarNotificacionCarrito(agregado.nombre);
+      }
+      return;
+    }
+
     if (e.target === dlg || e.target.closest(".detalle-cerrar")) dlg.close();
   });
 
@@ -22,7 +40,8 @@ function obtenerDialogo() {
 }
 
 function abreDetalle(id) {
-  const p = productos.find((x) => x.id === id);
+  // MODIFICADO: Busca primero en el catálogo completo (productos.js + productosAgregados en localStorage)
+  const p = buscarProductoCatalogoPorId(id) || productos.find((x) => Number(x.id) === Number(id));
   if (!p) return;
   const dlg = obtenerDialogo();
   dlg.querySelector("#detalle-contenido").innerHTML = `

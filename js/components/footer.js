@@ -1,4 +1,3 @@
-
 export function renderFooter() {
     const footer = document.getElementById("footer");
 
@@ -47,6 +46,9 @@ export function renderFooter() {
                             <li><a href="./products.html">Catálogo</a></li>
                             <li><a href="./about.html">Sobre Nosotros</a></li>
                             <li><a href="./contact.html">Contáctanos</a></li>
+                            <!-- NUEVO: Accesos directos al carrito y términos y condiciones -->
+                            <li><a href="./carrito.html">Carrito</a></li>
+                            <li><a href="./terminos.html">Términos y Condiciones</a></li>
                         </ul>
                     </div>
 

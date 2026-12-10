@@ -1,4 +1,18 @@
 import { consultSesionActive, logout } from "../pages/login/sesion.js"
+// NUEVO: Importa la función para obtener el total de artículos en el carrito
+import { obtenerCantidadTotal } from "../utils/carritoStorage.js";
+
+// NUEVO: Evita registrar listeners duplicados si renderHeader() se vuelve a llamar
+let listenersCarritoRegistrados = false;
+
+// NUEVO: Actualiza el numerito (badge) del carrito en escritorio y móvil
+function actualizarContadorCarrito() {
+    const total = obtenerCantidadTotal();
+    document.querySelectorAll(".carrito-contador").forEach((badge) => {
+        badge.textContent = String(total);
+        badge.classList.toggle("d-none", total === 0);
+    });
+}
 
 export function renderHeader() {
     const header = document.getElementById("header");
@@ -104,9 +118,11 @@ export function renderHeader() {
                             : " nav-link"
                         }">Contáctanos</a>
                     </li>
+                    <!-- MODIFICADO: Enlace real a ./carrito.html y contador de artículos -->
                     <li class="nav-item p-2 ms-auto">
-                        <a href="#" id="carritoCompra" class="btn rounded-pill px-3">
+                        <a href="./carrito.html" id="carritoCompra" class="btn rounded-pill px-3 position-relative" aria-label="Ver carrito de compras">
                             <i class="bi bi-cart2"></i>
+                            <span class="carrito-contador position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
                         </a>
                     </li>
                     <li class="nav-item p-2 ms-auto">
@@ -143,8 +159,12 @@ export function renderHeader() {
         </div>
         <div class="offcanvas-body">
             <ul class="navbar-nav  me-auto mb-1 mb-xl-0">
+                <!-- MODIFICADO: Enlace real a ./carrito.html y contador en menú móvil (se mantiene id="carritoCompra" para no perder estilos de header.css) -->
                 <li class="nav-item p-2 ms-auto">
-                    <a type="button" href="#" id="carritoCompra" class="btn rounded-pill px-3"><i class="bi bi-cart2"></i></a>
+                    <a href="./carrito.html" id="carritoCompra" class="btn rounded-pill px-3 position-relative" aria-label="Ver carrito de compras">
+                        <i class="bi bi-cart2"></i>
+                        <span class="carrito-contador position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+                    </a>
                 </li>
                 <li class="nav-item p-2 ms-auto">
                     ${zonaSesion}
@@ -188,4 +208,13 @@ export function renderHeader() {
     botoneslogout.forEach(function (boton) {
         boton.addEventListener("click", logout);
     })
+
+    // NUEVO: Inicializa el contador del carrito y escucha actualizaciones en tiempo real
+    actualizarContadorCarrito();
+
+    if (!listenersCarritoRegistrados) {
+        window.addEventListener("carritoActualizado", actualizarContadorCarrito);
+        window.addEventListener("storage", actualizarContadorCarrito);
+        listenersCarritoRegistrados = true;
+    }
 }

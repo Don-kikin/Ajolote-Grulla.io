@@ -5,10 +5,10 @@
    ========================================== */
 
 /* Hero */
-@import url("./hero.css");
+@import url("../../hero.css");
 
 /* Carrusel: misión, visión y valores */
-@import url("./carrusel.css");
+@import url("../../carrusel.css");
 
 /* Nuestro equipo */
-@import url("./team.css");
+@import url("../../team.css");

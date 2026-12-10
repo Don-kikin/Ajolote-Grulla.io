@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito de compras | Ajolote &amp; Grulla</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Boxicons - Brand Icons -->
+    <link
+      href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos globales -->
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <!-- Estilos del carrito -->
+    <link rel="stylesheet" href="./css/pages/carrito/carrito.css" />
+  </head>
+
+  <body class="pt-5 background-ondas">
+    <!-- Header compartido -->
+    <header id="header"></header>
+
+    <main class="carrito-main py-5">
+      <div class="container">
+        <!-- Encabezado -->
+        <div
+          id="carrito-encabezado"
+          class="carrito-encabezado d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4"
+        >
+          <div>
+            <span class="carrito-eyebrow">Tu pedido</span>
+            <h1 class="display-5 fw-bold carrito-titulo mb-1">Carrito de compras</h1>
+            <p class="carrito-subtitulo mb-0">
+              Revisa tus artículos de papelería japonesa, elige tu método de pago y programa tu entrega.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="btn-abrir-pedidos-header"
+              class="btn btn-ver-pedidos-outline"
+            >
+              <i class="bi bi-box-seam me-2"></i>Ver mis pedidos
+            </button>
+            <a href="./products.html" class="btn btn-seguir-comprando">
+              <i class="bi bi-arrow-left me-2"></i>Seguir comprando
+            </a>
+          </div>
+        </div>
+
+        <!-- Estado de carrito vacío -->
+        <section id="carrito-vacio" class="carrito-card text-center py-5 px-4 d-none">
+          <div class="carrito-empty-icon mx-auto mb-3">
+            <i class="bi bi-bag-heart"></i>
+          </div>
+          <h2 class="h4 fw-bold mb-2">Tu carrito está vacío</h2>
+          <p class="text-muted mb-4">
+            Aún no has agregado artículos de nuestro catálogo. Explora la tienda y elige tus productos favoritos.
+          </p>
+          <a href="./products.html" class="btn btn-carrito-primario px-4 py-2">
+            Regresar al catálogo
+          </a>
+        </section>
+
+        <!-- Contenido principal en dos columnas -->
+        <div id="carrito-contenido" class="row g-4 align-items-start d-none">
+          <!-- COLUMNA IZQUIERDA: ARTÍCULOS -->
+          <section class="col-12 col-lg-7" aria-label="Artículos en tu carrito">
+            <div class="carrito-card p-3 p-md-4">
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-3 mb-3 border-bottom">
+                <h2 class="h5 fw-bold mb-0">
+                  Artículos (<span id="total-articulos">0</span>)
+                </h2>
+                <button
+                  type="button"
+                  id="btn-vaciar-carrito"
+                  class="btn btn-sm btn-vaciar"
+                >
+                  <i class="bi bi-trash3 me-1"></i>Vaciar carrito
+                </button>
+              </div>
+
+              <div id="lista-carrito" class="d-flex flex-column gap-3"></div>
+            </div>
+          </section>
+
+          <!-- COLUMNA DERECHA: RESUMEN DE COMPRA Y CHECKOUT -->
+          <aside class="col-12 col-lg-5" aria-label="Resumen de compra y pago">
+            <div class="carrito-card carrito-resumen p-3 p-md-4">
+              <h2 class="h5 fw-bold mb-3">Resumen de compra</h2>
+
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Subtotal</span>
+                <span id="resumen-subtotal" class="fw-semibold">$0.00 MXN</span>
+              </div>
+
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted">Costo de envío</span>
+                <span id="resumen-envio" class="fw-semibold">$0.00 MXN</span>
+              </div>
+
+              <div id="fila-descuento" class="d-flex justify-content-between mb-2 text-success d-none">
+                <span>Descuento</span>
+                <span id="resumen-descuento" class="fw-semibold">-$0.00 MXN</span>
+              </div>
+
+              <div id="aviso-envio-gratis" class="aviso-envio small rounded-3 p-2 px-3 my-3"></div>
+
+              <hr class="my-3" />
+
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fs-5 fw-bold">Total final</span>
+                <span id="resumen-total" class="fs-4 fw-bold text-coral">$0.00 MXN</span>
+              </div>
+
+              <!-- Formulario completo de checkout -->
+              <form id="form-checkout" novalidate autocomplete="off">
+                <!-- 1. MÉTODO DE PAGO (IDs exactos de BD: 5, 4, 1, 2, 3) -->
+                <div class="checkout-bloque mb-4">
+                  <label for="metodo-pago" class="form-label fw-bold mb-1">
+                    <i class="bi bi-credit-card-2-front me-1 text-coral"></i>Método de pago
+                  </label>
+                  <select id="metodo-pago" name="metodoPago" class="form-select form-select-sm" required>
+                    <option value="">Selecciona un método de pago</option>
+                    <option value="5">Efectivo</option>
+                    <option value="4">PayPal</option>
+                    <option value="1">Tarjeta de crédito</option>
+                    <option value="2">Tarjeta de débito</option>
+                    <option value="3">Transferencia bancaria</option>
+                  </select>
+                  <div id="error-metodo-pago" class="invalid-feedback">
+                    Selecciona uno de los cinco métodos de pago disponibles.
+                  </div>
+
+                  <!-- Panel dinámico del método seleccionado -->
+                  <div
+                    id="contenedor-metodo-pago-fase2"
+                    class="panel-pago d-none mt-3"
+                    aria-live="polite"
+                  ></div>
+                </div>
+
+                <!-- 2. DIRECCIÓN DE ENTREGA -->
+                <div class="checkout-bloque mb-4">
+                  <h3 class="h6 fw-bold mb-3">
+                    <i class="bi bi-geo-alt-fill me-1 text-coral"></i>Dirección de entrega
+                  </h3>
+
+                  <div class="row g-2">
+                    <div class="col-12">
+                      <label for="envio-nombre" class="form-label small fw-semibold mb-1">
+                        Nombre completo de quien recibe *
+                      </label>
+                      <input
+                        type="text"
+                        id="envio-nombre"
+                        class="form-control form-control-sm"
+                        placeholder="Ej. Ana María López García"
+                        maxlength="120"
+                        required
+                      />
+                      <div id="error-envio-nombre" class="invalid-feedback">
+                        Ingresa el nombre y apellido completos de quien recibe.
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                      <label for="envio-telefono" class="form-label small fw-semibold mb-1">
+                        Número telefónico *
+                      </label>
+                      <input
+                        type="tel"
+                        id="envio-telefono"
+                        class="form-control form-control-sm"
+                        inputmode="numeric"
+                        maxlength="10"
+                        placeholder="10 dígitos"
+                        required
+                      />
+                      <div id="error-envio-telefono" class="invalid-feedback">
+                        Ingresa un teléfono válido de 10 dígitos numéricos.
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                      <label for="envio-cp" class="form-label small fw-semibold mb-1">
+                        Código postal *
+                      </label>
+                      <input
+                        type="text"
+                        id="envio-cp"
+                        class="form-control form-control-sm"
+                        inputmode="numeric"
+                        maxlength="5"
+                        placeholder="5 dígitos"
+                        required
+                      />
+                      <div id="error-envio-cp" class="invalid-feedback">
+                        Ingresa un código postal de 5 dígitos.
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="envio-calle" class="form-label small fw-semibold mb-1">
+                        Calle *
+                      </label>
+                      <input
+                        type="text"
+                        id="envio-calle"
+                        class="form-control form-control-sm"
+                        placeholder="Ej. Av. Presidente Masaryk"
+                        maxlength="120"
+                        required
+                      />
+                      <div id="error-envio-calle" class="invalid-feedback">
+                        Ingresa la calle de entrega.
+                      </div>
+                    </div>
+
+                    <div class="col-6">
+                      <label for="envio-num-ext" class="form-label small fw-semibold mb-1">
+                        Número exterior *
+                      </label>
+                      <input
+                        type="text"
+                        id="envio-num-ext"
+                        class="form-control form-control-sm"
+                        placeholder="Ej. 105"
+                        maxlength="20"
+                        required
+                      />
+                      <div id="error-envio-num-ext" class="invalid-feedback">
+                        Ingresa el número exterior.
+                      </div>
+                    </div>
+
+                    <div class="col-6">
+                      <label for="envio-num-int" class="form-label small fw-semibold mb-1">
+                        Número interior (opcional)
+                      </label>
+                      <input
+                        type="text"
+                        id="envio-num-int"
+                        class="form-control form-control-sm"
+                        placeholder="Ej. Depto 4B"
+                        maxlength="20"
+                      />
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                      <label for="envio-colonia" class="form-label small fw-semibold mb-1">
+                        Colonia *
+                      </label>
+                      <input
+                        type="text"
+                        id="envio-colonia"
+                        class="form-control form-control-sm"
+                        placeholder="Ej. Granada"
+                        maxlength="100"
+                        required
+                      />
+                      <div id="error-envio-colonia" class="invalid-feedback">
+                        Ingresa la colonia.
+                      </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                      <label for="envio-municipio" class="form-label small fw-semibold mb-1">
+                        Municipio o alcaldía *
+                      </label>
+                      <input
+                        type="text"
+                        id="envio-municipio"
+                        class="form-control form-control-sm"
+                        placeholder="Ej. Miguel Hidalgo"
+                        maxlength="100"
+                        required
+                      />
+                      <div id="error-envio-municipio" class="invalid-feedback">
+                        Ingresa el municipio o alcaldía.
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="envio-estado" class="form-label small fw-semibold mb-1">
+                        Estado *
+                      </label>
+                      <input
+                        type="text"
+                        id="envio-estado"
+                        class="form-control form-control-sm"
+                        placeholder="Ej. Ciudad de México"
+                        maxlength="80"
+                        required
+                      />
+                      <div id="error-envio-estado" class="invalid-feedback">
+                        Ingresa el estado.
+                      </div>
+                    </div>
+
+                    <div class="col-12">
+                      <label for="envio-referencias" class="form-label small fw-semibold mb-1">
+                        Referencias adicionales (opcional)
+                      </label>
+                      <textarea
+                        id="envio-referencias"
+                        class="form-control form-control-sm"
+                        rows="2"
+                        maxlength="220"
+                        placeholder="Color de fachada, entre calles o indicaciones de acceso"
+                      ></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3. PROGRAMACIÓN DE ENTREGA -->
+                <div class="checkout-bloque mb-4">
+                  <h3 class="h6 fw-bold mb-1">
+                    <i class="bi bi-calendar-check me-1 text-coral"></i>Programación de entrega
+                  </h3>
+                  <p class="small text-muted mb-3">
+                    Disponible a partir de 3 días calendario posteriores a hoy (hora del centro de México).
+                  </p>
+
+                  <div class="row g-2">
+                    <div class="col-12 col-sm-6">
+                      <label for="entrega-fecha" class="form-label small fw-semibold mb-1">
+                        Fecha de entrega *
+                      </label>
+                      <input
+                        type="date"
+                        id="entrega-fecha"
+                        class="form-control form-control-sm"
+                        required
+                      />
+                      <div id="error-entrega-fecha" class="invalid-feedback">
+                        Selecciona una fecha válida (mínimo 3 días posteriores a hoy).
+                      </div>
+                      <small id="ayuda-fecha-minima" class="text-muted d-block mt-1"></small>
+                    </div>
+
+                    <div class="col-12 col-sm-6">
+                      <label for="entrega-horario" class="form-label small fw-semibold mb-1">
+                        Horario (Centro de México) *
+                      </label>
+                      <select
+                        id="entrega-horario"
+                        class="form-select form-select-sm"
+                        required
+                      >
+                        <option value="">Selecciona un horario</option>
+                      </select>
+                      <div id="error-entrega-horario" class="invalid-feedback">
+                        Selecciona un horario disponible entre 09:00 y 21:00 h.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4. AVISO DE PRIVACIDAD Y TÉRMINOS Y CONDICIONES -->
+                <div class="aviso-privacidad-box rounded-3 p-3 mb-3">
+                  <p class="small fw-bold mb-1">
+                    <i class="bi bi-shield-lock-fill me-1 text-coral"></i>Aviso de Privacidad
+                  </p>
+                  <p class="small text-muted mb-2">
+                    En Ajolote &amp; Grulla protegemos tus datos personales y los utilizamos únicamente
+                    para gestionar tu pedido y coordinar su entrega conforme a nuestra política vigente.
+                    Los datos bancarios no se almacenan ni se transmiten a ningún servidor.
+                  </p>
+                  <div class="form-check mb-0">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="aceptoTerminos"
+                      required
+                    />
+                    <label class="form-check-label small" for="aceptoTerminos">
+                      He leído y acepto el Aviso de Privacidad y los
+                      <a href="./terminos.html" target="_blank" class="link-terminos">
+                        Términos y Condiciones
+                      </a>.
+                    </label>
+                    <div id="error-aceptoTerminos" class="invalid-feedback">
+                      Debes aceptar los Términos y Condiciones para finalizar tu compra.
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mensaje integrado de validación -->
+                <div
+                  id="alerta-checkout"
+                  class="alerta-checkout small rounded-3 p-2 px-3 mb-3 d-none"
+                  role="alert"
+                ></div>
+
+                <button
+                  type="submit"
+                  id="btn-continuar-checkout"
+                  class="btn btn-carrito-primario w-100 py-2 fw-bold"
+                >
+                  Finalizar compra
+                </button>
+              </form>
+            </div>
+          </aside>
+        </div>
+        <!-- PANTALLA FINAL DE CONFIRMACIÓN -->
+        <section
+          id="pantalla-confirmacion"
+          class="confirmacion-wrapper mx-auto d-none"
+          aria-live="polite"
+        >
+          <div class="carrito-card confirmacion-card p-4 p-md-5 position-relative overflow-hidden">
+            <div class="celebracion-particulas" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <!-- Cabecera compacta con círculo verde animado junto al título -->
+            <div class="confirmacion-header d-flex align-items-center gap-3 mb-2">
+              <div class="check-circle-inline" aria-hidden="true">
+                <svg class="check-svg" width="38" height="38" viewBox="0 0 52 52">
+                  <circle class="check-ring" cx="26" cy="26" r="24" fill="none" />
+                  <path class="check-mark" fill="none" d="M14.5 27.2l7.4 7.4 15.6-16.2" />
+                </svg>
+              </div>
+              <h2 class="confirmacion-titulo fw-bold mb-0">¡Pedido realizado, gracias!</h2>
+            </div>
+
+            <p class="confirmacion-subtitulo mb-3">
+              Muchas gracias por confiar en Ajolote &amp; Grulla.
+            </p>
+
+            <!-- Detalles del pedido, tarjeta de fecha estimada y cuadrícula Seguir comprando -->
+            <div id="confirmacion-detalles" class="confirmacion-detalles"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Modal: Historial de Mis Pedidos -->
+    <div
+      class="modal fade"
+      id="modal-mis-pedidos"
+      tabindex="-1"
+      aria-labelledby="modalMisPedidosLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content carrito-modal border-0">
+          <div class="modal-header border-bottom">
+            <h3 class="modal-title fs-5 fw-bold" id="modalMisPedidosLabel">
+              <i class="bi bi-box-seam me-2 text-coral"></i>Mis pedidos en Ajolote &amp; Grulla
+            </h3>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body" id="lista-mis-pedidos"></div>
+          <div class="modal-footer border-top">
+            <button
+              type="button"
+              class="btn btn-seguir-comprando"
+              data-bs-dismiss="modal"
+            >
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+      <div
+        id="toast-carrito"
+        class="toast border-0 shadow"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        <div class="toast-header">
+          <i class="bi bi-bag-check-fill text-coral me-2"></i>
+          <strong class="me-auto">Ajolote &amp; Grulla</strong>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="toast"
+            aria-label="Cerrar"
+          ></button>
+        </div>
+        <div class="toast-body" id="toast-carrito-mensaje"></div>
+      </div>
+    </div>
+
+    <!-- Footer compartido -->
+    <footer id="footer"></footer>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Componentes globales (header, footer, asistente virtual) -->
+    <script type="module" src="./js/main.js"></script>
+
+    <!-- Lógica del checkout (Fase 1 + Fase 2) -->
+    <script type="module" src="./js/pages/carrito/carrito.js"></script>
+  </body>
+</html>
