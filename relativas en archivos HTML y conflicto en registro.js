@@ -1,0 +1,23 @@
+[35magregarProducto.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/style.css">
+[35magregarProducto.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/pages/agregarProducto/agregarProducto.css">
+[35mcontact.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/style.css">
+[35mcontact.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/pages/contact/style-contact.css">
+[35mcontact.html[m[36m:[m    <script type="module" src="[1;31m../[mjs/main.js"></script>
+[35mindex.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/style.css" />
+[35mindex.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/pages/home/style-home.css" />
+[35mindex.html[m[36m:[m    <script type="module" src="[1;31m../[mjs/main.js"></script>
+[35mlogin.html[m[36m:[m  <link rel="stylesheet" href="[1;31m../[mcss/style.css" />
+[35mlogin.html[m[36m:[m  <link rel="stylesheet" href="[1;31m../[mcss/pages/login/login.css" />
+[35mlogin.html[m[36m:[m          <img src="[1;31m../[massets/images/Ajolote&Grulla-LoginRegister.svg" class="mb-2"
+[35mlogin.html[m[36m:[m  <script type="module" src="[1;31m../[mjs/pages/login/renderLogin.js"></script>
+[35mlogin.html[m[36m:[m  <script type="module" src="[1;31m../[mjs/main.js"></script>
+[35mproducts.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/style.css" />
+[35mproducts.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/pages/products/products.css" />
+[35mproducts.html[m[36m:[m          <a href="[1;31m../[magregarProducto.html" class="btn btn-agregar-producto">
+[35mproducts.html[m[36m:[m    <script type="module" src="[1;31m../[mjs/main.js"></script>
+[35mquiz.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/quiz.css">
+[35mquiz.html[m[36m:[m    <script src="[1;31m../[mjs/quiz.js"></script>
+[35mrecoveryPassword.html[m[36m:[m    <link rel="stylesheet" href="[1;31m../[mcss/style.css" />
+[35mrecoveryPassword.html[m[36m:[m  <script type="module" src="[1;31m../[mjs/main.js"></script>
+[35mrecoveryPassword.html[m[36m:[m    <script type="module" src="[1;31m../[mjs/pages/recovery-password/renderRecovery.js"></script>
+[35mregistro.html[m[36m:[m<script type="module" src="[1;31m../[mjs/pages/about/registro.js"></script>
